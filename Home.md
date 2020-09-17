@@ -67,11 +67,11 @@ Constructor is chosen at the compilation stage based on 2 principles:
 
 ## Scope
 
-Bind clause with no defined scope raises a question: an author did forgot set a scope or wanted a default scope? We make a decision not to have a default scope and force a user to define a binding.
+Bind clause with no defined scope raises a question: an author did forgot set a scope or wanted a default scope? We make a decision not to have a default scope and force a user to define a scope.
 
 ### Singleton
 
-The only one instance of defined type is created. If instance is `IDisposable` then `Dispose` method will be invoked at the moment the kernel are disposing.
+The only one instance of defined type is created. If instance is `IDisposable` then `Dispose` method will be invoked at the moment the module are disposing.
 
 ### Transient
 
@@ -80,7 +80,7 @@ Each resolution call results with new instance. `Dispose` for targets will not b
 ### Constant
 
 (in progress)
-Constant scope is a scope when the kernel receive an outside-created object. Its `Dispose` will not be invoked, because the kernel was not a parent of the constant object.
+Constant scope is a scope when the module receive an outside-created object. Its `Dispose` will not be invoked, because the module was not a parent of the constant object.
 
 ## Conditional binding
 
@@ -97,7 +97,7 @@ Each bind clause may have an additional filter e.g.
                 ;
 ```
 
-Please refer unit tests to see the examples. Please note, than any filter makes a resolution process slower (a much slower! 10x slower in compare of unconditional binding!), so use this feature responsibly. Resolution slowdown with conditional bindings has an effect even on those bindings that do not have conditions, if they directly or indirectly takes conditional binding as its dependency. Therefore, it is advisable to place conditions as close to the dependency tree root as possible.
+Please refer unit tests to see the examples. Please note, than any filter makes a resolution process slower (a much slower! 10x slower in compare of unconditional binding!), so use this feature responsibly. Resolution slowdown with conditional bindings has an effect even on those bindings that do not have conditions, but they directly or indirectly takes conditional binding as its dependency. Therefore, it is advisable to place conditions as close to the dependency tree root as possible.
 
 ## Compile-time safety
 
@@ -115,7 +115,7 @@ Dpdt can detect cases of singleton takes a transient as its dependency, and make
 
 ### Circular dependencies
 
-Dpdt is available to determine circular dependencies in your dependency tree. In that cases it raise a compilation error. One additional point: if that circle contains a conditional binding, Dpdt can't determine if circular dependency will exists at runtime, so Dpdt raise a compile-time warning.
+Dpdt is available to determine circular dependencies in your dependency tree. In that cases it raise a compilation error. One additional point: if that circle contains a conditional binding, Dpdt can't determine if circular dependency will exists at runtime, so Dpdt raises a compile-time warning instead of error.
 
 ## Module life cycle
 

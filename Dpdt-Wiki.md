@@ -28,7 +28,7 @@ Dpdt - это DI контейнер, основанный на использо�
 <li>Magic</li>
 </ul>
 
-```csharp
+```notranslate
     public partial class MyModule : DpdtModule
     {
         public override void Load()

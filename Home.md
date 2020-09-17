@@ -2,7 +2,7 @@ Welcome to the DpdtInject wiki!
 
 # Purpose
 
-Dpdt is a DI container based on C# Source Generators. Its goal is remove everything possibly from runtime and make resolving process as faster as we can. This is achieved by transferring huge piece of resolving logic to the compilation stage into the source generator.
+Dpdt is a DI container based on C# Source Generators. Its goal is to remove everything possible from runtime and make resolving process as faster as we can. This is achieved by transferring huge piece of resolving logic to the compilation stage into the source generator.
 
 
 # Status

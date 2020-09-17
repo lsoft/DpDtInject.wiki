@@ -4,17 +4,27 @@ Welcome to the DpdtInject wiki!
 
 Dpdt is a DI container based on C# Source Generators. Its goal is to remove everything possible from runtime and make resolving process as faster as we can. This is achieved by transferring huge piece of resolving logic to the compilation stage into the source generator.
 
-
 # Status
 
 It's only a proof-of-concept. Nor alpha, neither beta.
 
+# Features
+
+0. Easy-to-read syntax `Bind<IA>().To<A>().WithTransientScope()`.
+0. Generic `Get<T>` and non generic `Get(Type t)` resolution.
+0. Single object `Get` or collection `GetAll` resolution.
+0. Custom constructor arguments `... Configure(new ConstructorArgument("message", Message))`.
+0. Transient, singleton and constant (in progress) scopes.
+0. Additional compile-time safety: [First](https://github.com/lsoft/DpdtInject/wiki/Home/_edit#choosing-constructor) [Second](https://github.com/lsoft/DpdtInject/wiki/Home/_edit#singleton-takes-transient)
+0. At last, it's very, very fast.
+
+More to come!
 
 # Design
 
 ## Debugging your modules and conditional clauses
 
-Because of source generators are generating new code based on your code, it's impossible to direclty debug your Module code, including its When predicates (because this code is not actually executed at runtime). It's a disadvantage of Dpdt design. For conditional clauses, you need to call another class to obtain an ability to catch a breakpoint:
+Because of source generators are generating new code based on your code, it's impossible to direclty debug your Module code, including its `When` predicates (because this code is not actually executed at runtime). It's a disadvantage of Dpdt design. For conditional clauses, you need to call another class to obtain an ability to catch a breakpoint:
 
 ```
     public partial class MyModule : DpdtModule
@@ -63,22 +73,22 @@ Bind clause with no defined scope raises a question: an author did forgot set a 
 
 ### Singleton
 
-The only one instance of defined type is created. If instance is IDisposable then Dispose method will be invoked at the moment the kernel are disposing.
+The only one instance of defined type is created. If instance is `IDisposable` then `Dispose` method will be invoked at the moment the kernel are disposing.
 
 ### Transient
 
-Each resolution call results with new instance. Dispose for targets will not be invoked.
+Each resolution call results with new instance. `Dispose` for targets will not be invoked.
 
 ### Constant
 
 (in progress)
-Constant scope is a scope when the kernel receive an outside-created object. Its Dispose will not be invoked, because the kernel was not a parent of the constant object.
+Constant scope is a scope when the kernel receive an outside-created object. Its `Dispose` will not be invoked, because the kernel was not a parent of the constant object.
 
 ## Conditional binding
 
 Each bind clause may have an additional filter e.g.
 
-```charp
+```csharp
             Bind<IA>()
                 .To<A>()
                 .WithSingletonScope()
@@ -90,3 +100,7 @@ Each bind clause may have an additional filter e.g.
 ```
 
 Please refer unit tests to see the examples. Please note, than any filter makes a resolution process slower (a much slower! 10x slower in compare of unconditional binding!), so use this feature responsibly.
+
+## Singleton takes transient
+
+Dpdt can detect cases of singleton takes a transient as its dependency, and make signals to the programmer. Please refer to the tests for additional information.

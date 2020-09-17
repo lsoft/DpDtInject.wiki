@@ -101,10 +101,14 @@ Please refer unit tests to see the examples. Please note, than any filter makes 
 
 ## Compile-time safety
 
+### Did source generators are finished their job?
+
+Dpdt adds a warning to compilation log with the information about how many modules being processed. It's an useful bit of information for debugging purposes.
+
 ### Unknown constructor argument
 
-Also, Dpdt will break ongoing compilation if binding has useless `ConstructorArgument` clause (no constructor with this parameter exists).
+Dpdt will break ongoing compilation if binding has useless `ConstructorArgument` clause (no constructor with this parameter exists).
 
 ### Singleton takes transient
 
-Dpdt can detect cases of singleton takes a transient as its dependency, and make signals to the programmer. Please refer to the tests for additional information.
+Dpdt can detect cases of singleton takes a transient as its dependency, and make signals to the programmer. It's not always a bug, but warning might be useful.

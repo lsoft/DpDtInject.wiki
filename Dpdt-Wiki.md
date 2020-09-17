@@ -22,6 +22,12 @@ Dpdt - это DI контейнер, основанный на использо�
 рекомендуем вызывать метод другого класса
 </span>
 
+
+<ul>
+<li>Bird</li>
+<li>Magic</li>
+</ul>
+
 ```csharp
     public partial class MyModule : DpdtModule
     {

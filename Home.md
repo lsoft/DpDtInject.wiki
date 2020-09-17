@@ -1,5 +1,75 @@
 Welcome to the DpdtInject wiki!
 
-[English Dpdt Wiki (translated by google)](https://translate.google.com/translate?sl=ru&tl=en&u=https%3A%2F%2Fgithub.com%2Flsoft%2FDpdtInject%2Fwiki%2FDpdt-Wiki)
+# Purpose
 
-[Русская Dpdt Wiki](https://github.com/lsoft/DpdtInject/wiki/Dpdt-Wiki)
+Dpdt is a DI container based on C# Source Generators. Its goal is remove everything possibly from runtime and make resolving process as faster as we can. This is achieved by transferring huge piece of resolving logic to the compilation stage into the source generator.
+
+
+# Status
+
+It's only a proof-of-concept. Nor alpha, neither beta.
+
+
+# Design
+
+## Debugging your modules and conditional clauses
+
+Because of source generators are generating new code based on your code, it's impossible to direclty debug your Module code, including its When predicates (because this code is not actually executed at runtime). It's a disadvantage of Dpdt design. For conditional clauses, you need to call another class to obtain an ability to catch a breakpoint:
+
+```
+    public partial class MyModule : DpdtModule
+    {
+        public override void Load()
+        {
+            Bind<IA, IA2>()
+                .To<A>()
+                .WithSingletonScope()
+                .When(cc =>
+                {
+                    //here debugger is NOT working
+
+                    return Debugger.Debug(cc);
+                })
+                ;
+        }
+    }
+
+    public static class Debugger
+    {
+        public static bool Debug(IResolutionContext rc)
+        {
+            //here debugger is working
+            return true;
+        }
+    }
+```
+
+## Syntax
+
+Examples of allowed syntaxes are available in the test project. Please refer that code.
+
+## Choosing constructor
+
+Constructor is chosen at the compilation stage based on 2 principles:
+
+1. Constructors are filtered by `ConstructorArgument` filter. If no `ConstructorArgument` has defined, all existing constructors will be taken.
+2. The constructor with the minimum number of parameters is selected to make binding.
+
+Also, Dpdt will break ongoing compilation if binding has useless `ConstructorArgument` clause (no constructor with this parameter exists).
+
+## Scope
+
+Bind clause with no defined scope raises a question: an author did forgot set a scope or wanted a default scope? We make a decision not to have a default scope and force a user to define a binding.
+
+### Singleton
+
+The only one instance of defined type is created. If instance is IDisposable then Dispose method will be invoked at the moment the kernel are disposing.
+
+### Transient
+
+Each resolution call results with new instance. Dispose for targets will not be invoked.
+
+### Constant
+
+(in progress)
+Constant scope is a scope when the kernel receive an outside-created object. Its Dispose will not be invoked, because the kernel was not a parent of the constant object.

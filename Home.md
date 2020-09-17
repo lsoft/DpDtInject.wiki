@@ -65,8 +65,6 @@ Constructor is chosen at the compilation stage based on 2 principles:
 1. Constructors are filtered by `ConstructorArgument` filter. If no `ConstructorArgument` has defined, all existing constructors will be taken.
 2. The constructor with the minimum number of parameters is selected to make binding.
 
-Also, Dpdt will break ongoing compilation if binding has useless `ConstructorArgument` clause (no constructor with this parameter exists).
-
 ## Scope
 
 Bind clause with no defined scope raises a question: an author did forgot set a scope or wanted a default scope? We make a decision not to have a default scope and force a user to define a binding.
@@ -101,6 +99,12 @@ Each bind clause may have an additional filter e.g.
 
 Please refer unit tests to see the examples. Please note, than any filter makes a resolution process slower (a much slower! 10x slower in compare of unconditional binding!), so use this feature responsibly.
 
-## Singleton takes transient
+## Compile-time safety
+
+### Unknown constructor argument
+
+Also, Dpdt will break ongoing compilation if binding has useless `ConstructorArgument` clause (no constructor with this parameter exists).
+
+### Singleton takes transient
 
 Dpdt can detect cases of singleton takes a transient as its dependency, and make signals to the programmer. Please refer to the tests for additional information.

@@ -73,3 +73,20 @@ Each resolution call results with new instance. Dispose for targets will not be 
 
 (in progress)
 Constant scope is a scope when the kernel receive an outside-created object. Its Dispose will not be invoked, because the kernel was not a parent of the constant object.
+
+## Conditional binding
+
+Each bind clause may have an additional filter e.g.
+
+```charp
+            Bind<IA>()
+                .To<A>()
+                .WithSingletonScope()
+                .When(IResolutionContext rc =>
+                {
+                     condition to resolve
+                })
+                ;
+```
+
+Please refer unit tests to see the examples. Please note, than any filter makes a resolution process slower (a much slower! 10x slower in compare of unconditional binding!), so use this feature responsibly.

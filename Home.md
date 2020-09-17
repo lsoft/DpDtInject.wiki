@@ -116,3 +116,11 @@ Dpdt can detect cases of singleton takes a transient as its dependency, and make
 ### Circular dependencies
 
 Dpdt is available to determine circular dependencies in your dependency tree. In that cases it raise a compilation error. One additional point: if that circle contains a conditional binding, Dpdt can't determine if circular dependency will exists at runtime, so Dpdt raise a compile-time warning.
+
+# Module life cycle
+
+The life cycle of a module begins by creating it with `new`. The module instance should only be 1 for the entire domain, since the Dpdt logic relies heavily on the generated `private static readonly` fields. Attempting to create a second instance of the module will throw an error.
+
+After that, the module is available for dependency resolutions.
+
+The end of the life cycle of a module occurs after the call to its `Dispose` method. At this point, all of its disposable singleton bindings are also being disposed. It is prohibited to dispose of the module and use it for resolving in parallel . It is forbidden to resolve after a `Dispose`.

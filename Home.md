@@ -80,7 +80,6 @@ Each resolution call results with new instance. `Dispose` for targets will not b
 
 ### Constant
 
-(in progress)
 Constant scope is a scope when the module receive an outside-created object. Its `Dispose` will not be invoked, because the module was not a parent of the constant object.
 
 ## Conditional binding

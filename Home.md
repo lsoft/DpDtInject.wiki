@@ -140,3 +140,26 @@ To keep Dpdt core as fast as I can, I choose move all facultative code from the 
 0. `Get<NotBindedType>()` results in unclear `InvalidCastException`; Beautifier catch it and rethrow a appropriate `NoBindingAvailable` signal.
 
 I recommend use beautifier for resolutions unless you need ABSOLUTELY EVERY CPU tact.
+
+## Artifact folder
+
+Dpdt's source generator is able to store pregenerated C# code at the disk. The only thing you need is correctly setup your csproj. For example:
+
+```
+  <PropertyGroup>
+    <Dpdt_Generator_GeneratedSourceFolder>Dpdt.Pregenerated</Dpdt_Generator_GeneratedSourceFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="Dpdt_Generator_GeneratedSourceFolder" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Dpdt.Pregenerated\**" />
+    <EmbeddedResource Remove="Dpdt.Pregenerated\**" />
+    <None Remove="Dpdt.Pregenerated\**" />
+  </ItemGroup>
+
+```
+
+`Dpdt_Generator_GeneratedSourceFolder` is a builtin variable name; `Dpdt.Pregenerated` is a folder name (relative to csproj path) for Dpdt artifacts and allowed to be changed.

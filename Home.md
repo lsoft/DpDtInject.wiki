@@ -16,6 +16,7 @@ It's only a proof-of-concept. Nor alpha, neither beta.
 0. `Func<T>` resolutions.
 0. Custom constructor arguments `... Configure(new ConstructorArgument("message", Message))`.
 0. Transient, singleton and constant scopes.
+0. Child kernels (aka child clusters).
 0. [Additional compile-time safety](https://github.com/lsoft/DpdtInject/wiki#compile-time-safety)
 0. At last, it's very, very fast.
 
@@ -163,3 +164,32 @@ Dpdt's source generator is able to store pregenerated C# code at the disk. The o
 ```
 
 `Dpdt_Generator_GeneratedSourceFolder` is a builtin variable name; `Dpdt.Pregenerated` is a folder name (relative to csproj path) for Dpdt artifacts and allowed to be changed.
+
+## Child clusters
+
+```
+        Bind<IA>()
+            .To<A>()
+            .WithSingletonScope()
+            .InCluster<DefaultCluster>()
+            ;
+
+        Bind<IB>()
+            .To<B>()
+            .WithSingletonScope()
+            .InCluster<ChildCluster>()
+           ;
+
+...
+
+        public partial class DefaultCluster
+        {
+        }
+
+        public partial class ChildCluster : DefaultCluster
+        {
+        }
+```
+
+Clusters are organized into a tree. This tree cannot have a circular dependency, since it is based on class inheritance. Each cluster must be a partial class declared inside a nested class. Dependencies consumed by the binding in the child cluster are resolved from the native cluster and **all child clusters**. This behavior can be changed in the future if practice shows the need for it.
+Like with a scope, we make a decision to force a user to define a cluster.

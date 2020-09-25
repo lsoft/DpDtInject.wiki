@@ -128,19 +128,19 @@ The end of the life cycle of a module occurs after the call to its `Dispose` met
 
 ## Design drawbacks
 
-0. Because of optimizatoin, it's impossible to `Unbind`.
+0. Because of design, it's impossible to `Unbind`.
 0. Because of source generators, it's impossible to direclty debug your bind code, including its `When` predicates.
 0. Because of massive rewriting of `DpdtModule.Load` method, it's impossible to use a local variables (local methods and other local stuff) in `ConstructorArgument` and `When` predicates. To make bind works use instance based fields, properties and methods instead. To make bind debuggable use fields, properties and methods of the other, helper class.
 0. No deferred bindings by design.
 
 ## Beautifier
 
-To keep Dpdt core as fast as I can, I choose move all facultative code from the core to the beautifier. For example the following things were moved:
+To keep Dpdt core as fast as we can, we choose move all facultative code from the core to the beautifier. For example the following things were moved:
 
 0. `IEnumerable<object>` in `GetAll(Type requestedType)` method; Beautifier can return `List` and its main interfaces.
 0. `Get<NotBindedType>()` results in unclear `InvalidCastException`; Beautifier catch it and rethrow a appropriate `NoBindingAvailable` signal.
 
-I recommend use beautifier for resolutions unless you need ABSOLUTELY EVERY CPU tact.
+We recommend use beautifier for resolutions unless you need ABSOLUTELY EVERY CPU tact.
 
 ## Artifact folder
 

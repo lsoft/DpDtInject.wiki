@@ -17,6 +17,7 @@ It's only a proof-of-concept. Nor alpha, neither beta.
 0. Custom constructor arguments `... Configure(new ConstructorArgument("message", Message))`.
 0. Transient, singleton and constant scopes.
 0. [Child kernels (aka child clusters)](https://github.com/lsoft/DpdtInject/wiki#child-clusters).
+0. Custom scopes.
 0. [Additional compile-time safety](https://github.com/lsoft/DpdtInject/wiki#compile-time-safety).
 0. At last, it's very, very fast.
 
@@ -193,3 +194,25 @@ Dpdt's source generator is able to store pregenerated C# code at the disk. The o
 
 Clusters are organized into a tree. This tree cannot have a circular dependency, since it is based on class inheritance. Each cluster must be a partial class declared inside a nested class. Dependencies consumed by the binding in the child cluster are resolved from the native cluster and **all child clusters**. This behavior can be changed in the future if practice shows the need for it.
 Like with a scope, we make a decision to force a user to define a cluster.
+
+## Custom scopes
+
+```csharp
+            Bind<IA>()
+                .To<A>()
+                .WithCustomScope()
+                .InCluster<DefaultCluster>()
+                ;
+
+...
+
+            using(var scope1 = module.CreateCustomScope())
+            {
+                var a1 = module.Get<IA>(scope1);
+
+                using(var scope2 = module.CreateCustomScope())
+                {
+                    var a2 = module.Get<IA>(scope2);
+                }
+            }
+```

@@ -192,7 +192,7 @@ Dpdt's source generator is able to store pregenerated C# code at the disk. The o
         }
 ```
 
-Clusters are organized into a tree. This tree cannot have a circular dependency, since it is based on class inheritance. Each cluster must be a partial class declared inside a nested class. Dependencies consumed by the binding in the child cluster are resolved from the native cluster and **all child clusters**. This behavior can be changed in the future if practice shows the need for it.
+Clusters are organized into a tree. This tree cannot have a circular dependency, since it is based on class inheritance. Each cluster must be a partial class declared inside a nested class. Dependencies consumed by the binding in the child cluster are resolved from the native cluster and **all parent clusters**. This behavior can be changed in the future if practice shows the need for it.
 Like with a scope, we make a decision to force a user to define a cluster.
 
 ## Custom scopes

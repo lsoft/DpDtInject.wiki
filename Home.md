@@ -149,7 +149,7 @@ Dpdt's source generator is able to store pregenerated C# code at the disk. The o
 
 ```
   <PropertyGroup>
-    <Dpdt_Generator_GeneratedSourceFolder>Dpdt.Pregenerated</Dpdt_Generator_GeneratedSourceFolder>
+    <Dpdt_Generator_GeneratedSourceFolder>c:\temp\Dpdt.Pregenerated</Dpdt_Generator_GeneratedSourceFolder>
   </PropertyGroup>
 
   <ItemGroup>
@@ -164,7 +164,7 @@ Dpdt's source generator is able to store pregenerated C# code at the disk. The o
 
 ```
 
-`Dpdt_Generator_GeneratedSourceFolder` is a builtin variable name; `Dpdt.Pregenerated` is a folder name (relative to csproj path) for Dpdt artifacts and allowed to be changed.
+`Dpdt_Generator_GeneratedSourceFolder` is a builtin variable name; `c:\temp\Dpdt.Pregenerated` is an **absolute** folder name for Dpdt artifacts and allowed to be changed.
 
 ## Child clusters
 
